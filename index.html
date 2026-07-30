@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diyorbek Fayzullayev — Link Hub</title>
+
+  <!-- SEO Meta -->
+  <meta name="description" content="Diyorbek Fayzullayev — AI kontent kreator va klinik farmatsevt. Barcha ijtimoiy tarmoqlar, loyihalar va kontaktlar bir joyda." />
+  <meta name="author" content="Diyorbek Fayzullayev" />
+  <meta name="keywords" content="Diyorbek Fayzullayev, AI, kontent kreator, farmatsevt, portfolio, link hub" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://diyorbek.link" />
+
+  <!-- OpenGraph (Telegram, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diyorbek Fayzullayev — Link Hub" />
+  <meta property="og:description" content="AI kontent kreator va klinik farmatsevt. Barcha havolalar bir sahifada." />
+  <meta property="og:image" content="https://diyorbek.link/assets/og-image.jpg" />
+  <meta property="og:url" content="https://diyorbek.link" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Diyorbek Fayzullayev — Link Hub" />
+  <meta name="twitter:description" content="AI kontent kreator va klinik farmatsevt." />
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <!-- Favicon (emoji fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline id="bg-video" aria-hidden="true">
+    <source src="waterfall.mp4" type="video/mp4">
+  </video>
+
+  <!-- Background Overlay for legibility -->
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Animated Background -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-mesh-extra" aria-hidden="true"></div>
+
+  <!-- Main App -->
+  <main class="app-container" id="app">
+    <!-- Loading... JS will render content -->
+  </main>
+
+  <!-- Data -->
+  <script src="data.js"></script>
+
+  <!-- App Logic -->
+  <script>
+  // ============================================================
+  // 🚀 LINK HUB — Main Application
+  // ============================================================
+
+  // UI Translations
+  const UI_TRANSLATIONS = {
+    uz: {
+      analyticsBtn: "Statistika",
+      analyticsTitle: "📊 Klik Statistikasi",
+      total: "Jami",
+      clicks: "klik",
+      rights: "Barcha huquqlar himoyalangan",
+      cooperation: "Hamkorlikka tayyormiz!",
+    },
+    ru: {
+      analyticsBtn: "Статистика",
+      analyticsTitle: "📊 Статистика кликов",
+      total: "Всего",
+      clicks: "клик",
+      rights: "Все права защищены",
+      cooperation: "Готовы к сотрудничеству!",
+    },
+    en: {
+      analyticsBtn: "Analytics",
+      analyticsTitle: "📊 Click Analytics",
+      total: "Total",
+      clicks: "clicks",
+      rights: "All rights reserved",
+      cooperation: "Ready for cooperation!",
+    }
+  };
+
+  (function() {
+    'use strict';
+
+    let currentLang = localStorage.getItem('linkhub_lang') || 'uz';
+
+    // ── SVG Icon Library ──
+    const ICONS = {
+      globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
+      telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 0C5.37 0 0 5.37 0 11.99s5.37 11.99 11.99 11.99 11.99-5.37 11.99-11.99S18.61 0 11.99 0zm5.53 8.15l-1.84 8.66c-.14.62-.5.77-.99.48l-2.75-2.03-1.33 1.28c-.15.15-.27.27-.55.27l.2-2.79 5.09-4.6c.22-.2-.05-.3-.34-.12l-6.3 3.96-2.71-.85c-.59-.18-.6-.59.12-.88l10.6-4.09c.49-.18.92.12.75.71z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.44.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.47.36 1.27.41 2.44.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.44-.24.61-.52 1.05-.98 1.51-.46.46-.9.74-1.51.98-.47.17-1.27.36-2.44.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.44-.41-.61-.24-1.05-.52-1.51-.98-.46-.46-.74-.9-.98-1.51-.17-.47-.36-1.27-.41-2.44C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.44.24-.61.52-1.05.98-1.51.46-.46.9-.74 1.51-.98.47-.17 1.27-.36 2.44-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.78.3-1.45.71-2.11 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.78.71 1.45 1.38 2.11a5.9 5.9 0 0 0 2.13 1.4c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.4 5.9 5.9 0 0 0 1.4-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.4-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>`,
+      github: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.43 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58C20.57 21.8 24 17.31 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
+      linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>`,
+      arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      qrcode: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="4" height="4" rx="0.5"/><line x1="22" y1="14" x2="22" y2="14.01"/><line x1="22" y1="18" x2="22" y2="22"/><line x1="18" y1="22" x2="18" y2="22.01"/><line x1="14" y1="22" x2="14" y2="22.01"/></svg>`,
+      chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+      x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      verified: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.25 12.27l-1.52-1.73.21-2.3a1.49 1.49 0 0 0-1.06-1.53l-2.2-.72-1.18-1.97a1.49 1.49 0 0 0-1.75-.65L12.5 4.12l-2.25-.75a1.49 1.49 0 0 0-1.75.65L7.32 6l-2.2.72a1.49 1.49 0 0 0-1.06 1.53l.21 2.3-1.52 1.73a1.49 1.49 0 0 0 0 1.96l1.52 1.73-.21 2.3a1.49 1.49 0 0 0 1.06 1.53l2.2.72 1.18 1.97a1.49 1.49 0 0 0 1.75.65l2.25-.75 2.25.75a1.49 1.49 0 0 0 1.75-.65l1.18-1.97 2.2-.72a1.49 1.49 0 0 0 1.06-1.53l-.21-2.3 1.52-1.73a1.49 1.49 0 0 0 0-1.96zM10.65 16.42l-3.22-3.22 1.41-1.41 1.81 1.81 4.93-4.93 1.41 1.41-6.34 6.34z"/></svg>`,
+      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      pill: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>`,
+    };
+
+    // ── Click Tracker (localStorage) ──
+    const STORAGE_KEY = 'linkhub_clicks';
+
+    function getClicks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch { return {}; }
+    }
+
+    function trackClick(id) {
+      const clicks = getClicks();
+      clicks[id] = (clicks[id] || 0) + 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clicks));
+      return clicks[id];
+    }
+
+    function getTotalClicks() {
+      const clicks = getClicks();
+      return Object.values(clicks).reduce((sum, c) => sum + c, 0);
+    }
+
+    // ── Theme Manager ──
+    function getPreferredTheme() {
+      const saved = localStorage.getItem('linkhub_theme');
+      if (saved) return saved;
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+
+    // Update body class for themes
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('linkhub_theme', theme);
+      // Update theme-color meta
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.content = theme === 'dark' ? '#0a0a0f' : '#f5f5fa';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+      renderThemeIcon();
+    }
+
+    function renderThemeIcon() {
+      const knob = document.getElementById('theme-knob');
+      if (!knob) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      knob.innerHTML = isDark ? '🌙' : '☀️';
+    }
+
+    // ── Ripple Effect ──
+    function createRipple(event, element) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      const rect = element.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+      element.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    }
+
+    // ── Get Avatar Initial ──
+    function getInitials(name) {
+      return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    // ── Render Application ──
+    function render() {
+      const app = document.getElementById('app');
+      const data = SITE_DATA[currentLang] || SITE_DATA['uz'];
+      const { profile, socials, links } = data;
+      const labels = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS['uz'];
+      const clicks = getClicks();
+
+      // Dynamic SEO & accessibility updates
+      document.documentElement.lang = currentLang;
+      if (currentLang === 'uz') {
+        document.title = `${profile.name} — Havolalar to'plami`;
+      } else if (currentLang === 'ru') {
+        document.title = `${profile.name} — Сборник ссылок`;
+      } else {
+        document.title = `${profile.name} — Link Hub`;
+      }
+
+      app.innerHTML = `
+        <!-- Actions Wrapper (Language & Theme) -->
+        <div class="header-actions">
+          <div class="lang-switcher" role="radiogroup" aria-label="Tanlangan til">
+            <button class="lang-btn ${currentLang === 'uz' ? 'active' : ''}" data-lang="uz" role="radio" aria-checked="${currentLang === 'uz'}">UZ</button>
+            <button class="lang-btn ${currentLang === 'ru' ? 'active' : ''}" data-lang="ru" role="radio" aria-checked="${currentLang === 'ru'}">RU</button>
+            <button class="lang-btn ${currentLang === 'en' ? 'active' : ''}" data-lang="en" role="radio" aria-checked="${currentLang === 'en'}">EN</button>
+          </div>
+          <button class="theme-toggle" id="theme-btn" aria-label="Mavzuni o'zgartirish" role="switch">
+            <span class="theme-toggle-knob" id="theme-knob">🌙</span>
+          </button>
+        </div>
+
+        <!-- Profile Header -->
+        <header class="profile-header">
+          <div class="avatar-wrapper">
+            <div class="avatar-glow" aria-hidden="true"></div>
+            <div class="avatar-ring">
+              ${profile.avatar
+                ? `<img class="avatar-img" src="${profile.avatar}" alt="${profile.name} profil rasmi" loading="lazy" />`
+                : `<div class="avatar-img" role="img" aria-label="${profile.name} avatar">${getInitials(profile.name)}</div>`
+              }
+            </div>
+          </div>
+          <div class="profile-name-row">
+            <h1 class="profile-name">${profile.name}</h1>
+            ${profile.verified ? `<span class="verified-badge" title="Tasdiqlangan" aria-label="Tasdiqlangan hisob">${ICONS.verified}</span>` : ''}
+          </div>
+          <p class="profile-bio">${profile.bio}</p>
+
+          <!-- Social Row -->
+          ${socials && socials.length > 0 ? `
+          <nav class="social-row" aria-label="Ijtimoiy tarmoqlar">
+            ${socials.map(s => `
+              <a href="${s.url}" class="social-icon-btn tooltip" data-tooltip="${s.label}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}">
+                ${ICONS[s.platform] || ICONS.globe}
+              </a>
+            `).join('')}
+          </nav>
+          ` : ''}
+        </header>
+
+        <!-- Cooperation Alert -->
+        <div class="cooperation-badge-wrapper">
+          <div class="cooperation-badge">
+            <span class="pulse-dot"></span>
+            <span>${labels.cooperation}</span>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <section class="links-section" aria-label="Havolalar">
+          ${links.map(link => `
+            <a href="${link.url}" class="link-card ${link.isFeatured ? 'featured' : ''}" id="link-${link.id}" target="_blank" rel="noopener noreferrer" data-link-id="${link.id}" aria-label="${link.title}">
+              <div class="link-card-icon ${link.icon}">
+                ${ICONS[link.icon] || link.title.slice(0, 2)}
+              </div>
+              <div class="link-card-content">
+                <div class="link-card-title">${link.title}</div>
+                <div class="link-card-description">${link.description}</div>
+              </div>
+              <div class="link-card-arrow">${ICONS.arrow}</div>
+              <span class="click-count-badge" id="count-${link.id}">${clicks[link.id] || 0} ${labels.clicks}</span>
+            </a>
+          `).join('')}
+        </section>
+
+        <!-- Analytics Toggle -->
+        <div class="analytics-toggle-wrapper">
+          <button class="analytics-toggle-btn" id="analytics-btn" aria-expanded="false" aria-controls="analytics-panel">
+            ${ICONS.chart}
+            <span>${labels.analyticsBtn}</span>
+          </button>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="analytics-panel" id="analytics-panel" role="region" aria-label="Statistika">
+          <div class="analytics-header">
+            <span class="analytics-title">${labels.analyticsTitle}</span>
+            <span class="analytics-total">${labels.total}: ${getTotalClicks()}</span>
+          </div>
+          <div class="analytics-list">
+            ${links.map(link => `
+              <div class="analytics-item">
+                <span class="analytics-item-name">${link.title}</span>
+                <span class="analytics-item-count">${clicks[link.id] || 0}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="hub-footer">
+          <p class="footer-text">
+            © ${new Date().getFullYear()} ${profile.name} · ${labels.rights} <span class="heart">❤️</span>
+          </p>
+        </footer>
+      `;
+
+      bindEvents();
+      renderThemeIcon();
+    }
+
+    // ── Event Bindings ──
+    function bindEvents() {
+      // Theme Toggle
+      document.getElementById('theme-btn').addEventListener('click', toggleTheme);
+
+      // Language Switcher Toggle
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const lang = this.dataset.lang;
+          if (lang !== currentLang) {
+            currentLang = lang;
+            localStorage.setItem('linkhub_lang', lang);
+            render();
+          }
+        });
+      });
+
+      // Link Cards — Click tracking + ripple
+      document.querySelectorAll('.link-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+          const id = this.dataset.linkId;
+          const count = trackClick(id);
+          const labels = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS['uz'];
+          // Update badge
+          const badge = document.getElementById(`count-${id}`);
+          if (badge) badge.textContent = count + ' ' + labels.clicks;
+          // Update analytics total
+          const total = document.querySelector('.analytics-total');
+          if (total) total.textContent = labels.total + ': ' + getTotalClicks();
+          // Update analytics list
+          const listItems = document.querySelectorAll('.analytics-item-count');
+          const data = SITE_DATA[currentLang] || SITE_DATA['uz'];
+          const { links } = data;
+          const clicks = getClicks();
+          listItems.forEach((item, i) => {
+            if (links[i]) item.textContent = clicks[links[i].id] || 0;
+          });
+          // Ripple
+          createRipple(e, this);
+        });
+      });
+
+      // Analytics Toggle
+      const analyticsBtn = document.getElementById('analytics-btn');
+      const analyticsPanel = document.getElementById('analytics-panel');
+
+      analyticsBtn.addEventListener('click', () => {
+        const isActive = analyticsPanel.classList.toggle('active');
+        analyticsBtn.setAttribute('aria-expanded', isActive);
+      });
+    }
+
+    // ── Initialize ──
+    setTheme(getPreferredTheme());
+    render();
+
+  })();
+  </script>
+
+</body>
+</html>
